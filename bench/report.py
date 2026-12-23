@@ -93,24 +93,37 @@ def films_table() -> str:
         [label, f"{total:,}", f"{hit:,} ({percent(hit / total)})"] for label, (hit, total) in found.items()])
 
 
+GROUPS = {"everyone": "Everyone", "same_people_as_main_test": "The people in the main test",
+          "one_sitting_only": "People with a single sitting"}
+
+
 def usual_table() -> str:
     data = read("experiment")
-    usual = data["usual_split"]
-    return table(["Model, same settings", "Split by date (this project)", "Last 20% per person (common)"], [
-        [NAMES[name], with_range(data["stages"][name]["ndcg"]), with_range(value)]
-        for name, value in usual["ndcg"].items()])
+    main = next(c for c in data["comparisons"] if (c["first"], c["second"]) == ("merged", "popular"))
+    stages = data["stages"]
+    rows = [["**Split by date (this project)**", str(data["test"]["people"]), number(stages["popular"]["ndcg"][0]),
+             number(stages["merged"]["ndcg"][0]), with_range(main["difference"], signed), p_value(main["p"])]]
+    for name, label in GROUPS.items():
+        group = data["usual_split"][name]
+        gap = group["over_popular"]["merged"]
+        rows.append([f"Last 20% per person: {label[0].lower() + label[1:]}", str(group["people"]),
+                     number(group["ndcg"]["popular"][0]), number(group["ndcg"]["merged"][0]),
+                     with_range(gap["difference"], signed), p_value(gap["p"])])
+    return table(["Test", "People", "Popular films", "Merged candidates", "Difference (95% interval)", "p"], rows)
 
 
 def controls_table() -> str:
     data = read("experiment")
-    stages, controls = data["stages"], data["controls"]
-    return table(["Control", "NDCG@10", "Honest version"], [
-        ["Popularity that counts future ratings too (a planted leak)", with_range(controls["future_popular"]),
-         with_range(stages["popular"]["ndcg"])],
-        ["Item neighbours, people shuffled", with_range(controls["neighbours_shuffled_people"]),
-         with_range(stages["neighbours"]["ndcg"])],
-        ["Matrix factorization, people shuffled", with_range(controls["factors_shuffled_people"]),
-         with_range(stages["factors"]["ndcg"])]])
+    depth = data["candidates"]["depths"].index(data["candidates"]["budget"])
+    rows = []
+    for name, honest, label in (
+            ("future_popular", "popular", "Popularity that can see the test quarter (planted leak)"),
+            ("neighbours_shuffled_people", "neighbours", "Item neighbours, people shuffled"),
+            ("factors_shuffled_people", "factors", "Matrix factorization, people shuffled")):
+        control = data["controls"][name]
+        rows.append([label, number(control["ndcg"][0]), number(data["stages"][honest]["ndcg"][0]),
+                     percent(control["recall200"][0]), percent(data["candidates"]["recall"][honest][depth][0])])
+    return table(["Control", "NDCG@10", "Honest version", "Recall@200", "Honest version"], rows)
 
 
 def latency_table() -> str:
@@ -123,8 +136,8 @@ def latency_table() -> str:
 
 def tuning_table() -> str:
     data = read("tuning")
-    rows = [[NAMES[name], ", ".join(f"{k} = {v}" for k, v in data["chosen"][name].items()), number(data[name][0]["ndcg"]),
-             str(len(data[name]))] for name in ("popular", "neighbours", "factors")]
+    rows = [[NAMES[name], ", ".join(f"{k} = {v}" for k, v in data["chosen"][name].items()),
+             number(data[name][0]["ndcg"]), str(len(data[name]))] for name in ("popular", "neighbours", "factors")]
     for one in data["ranker"]:
         rows.append([one["ranker"], f"penalty = {one['penalty']}" if "penalty" in one else "", number(one["ndcg"]), ""])
     return table(["Model", "Best setting", "Validation NDCG@10", "Settings tried"], rows)

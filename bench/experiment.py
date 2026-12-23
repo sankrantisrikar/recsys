@@ -150,7 +150,7 @@ def usual_split_scores(test_people: set[int]) -> dict:
     """What the common evaluation would have reported for the same models and settings.
 
     `test_people` are the returning people of the main test. The common split tests almost everyone, so its result is
-    also given for just those people.
+    also given for just those people, and for people whose whole history is a single sitting.
     """
     ratings, films = load_ratings(), load_films()
     train, test = usual_split(ratings)
@@ -173,8 +173,11 @@ def usual_split_scores(test_people: set[int]) -> dict:
                 "over_popular": {name: compare(users[keep], table[name][keep], table["popular"][keep])
                                  for name in SOURCES[1:]}}
 
-    return {**report(np.ones(len(users), dtype=bool)), "same_people_as_main_test": report(
-        np.isin(users, list(test_people)))}
+    pairs = np.unique(np.column_stack([ratings.user, sitting_ids(ratings)]), axis=0)
+    once = np.flatnonzero(np.bincount(pairs[:, 0]) == 1)
+    return {"everyone": report(np.ones(len(users), dtype=bool)),
+            "same_people_as_main_test": report(np.isin(users, list(test_people))),
+            "one_sitting_only": report(np.isin(users, once))}
 
 
 def compare(users: np.ndarray, first: np.ndarray, second: np.ndarray) -> dict:
