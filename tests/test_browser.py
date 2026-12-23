@@ -78,6 +78,13 @@ def test_opens_at_the_top_and_fits(page, link):
     assert "Person 50" in page.locator("#history").inner_text()
 
 
+def test_fits_with_a_wide_fallback_font(page, link):
+    """Linux and Android have no Gill Sans, and their fallback is wider."""
+    open_ready(page, link)
+    page.add_style_tag(content=":root { --font: Verdana, 'DejaVu Sans', sans-serif !important; }")
+    assert no_sideways_scroll(page)
+
+
 def test_choosing_a_film_explains_it(page, link):
     open_ready(page, link)
     row = page.locator("[data-stage=final] .row").nth(3)
