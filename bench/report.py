@@ -94,22 +94,25 @@ def films_table() -> str:
 
 
 GROUPS = {"everyone": "Everyone", "same_people_as_main_test": "The people in the main test",
-          "one_sitting_only": "People with a single sitting"}
+          "one_sitting_only": "People with one sitting", "everyone_else": "The rest"}
 
 
 def usual_table() -> str:
     data = read("experiment")
+    popular, merged = (data["stages"][name]["ndcg"][0] for name in ("popular", "merged"))
     main = next(c for c in data["comparisons"] if (c["first"], c["second"]) == ("merged", "popular"))
-    stages = data["stages"]
-    rows = [["**Split by date (this project)**", str(data["test"]["people"]), number(stages["popular"]["ndcg"][0]),
-             number(stages["merged"]["ndcg"][0]), with_range(main["difference"], signed), p_value(main["p"])]]
+    same = data["sittings"]["walk_forward"]
+    share = percent(same["same_sitting"] / same["liked"])
+    rows = [["**Split by date (this project)**", str(data["test"]["people"]), share, number(popular),
+             number(merged), with_range(main["difference"], signed), p_value(main["p"])]]
     for name, label in GROUPS.items():
         group = data["usual_split"][name]
         gap = group["over_popular"]["merged"]
         rows.append([f"Last 20% per person: {label[0].lower() + label[1:]}", str(group["people"]),
-                     number(group["ndcg"]["popular"][0]), number(group["ndcg"]["merged"][0]),
-                     with_range(gap["difference"], signed), p_value(gap["p"])])
-    return table(["Test", "People", "Popular films", "Merged candidates", "Difference (95% interval)", "p"], rows)
+                     percent(group["test_ratings_in_a_training_sitting"]), number(group["ndcg"]["popular"][0]),
+                     number(group["ndcg"]["merged"][0]), with_range(gap["difference"], signed), p_value(gap["p"])])
+    return table(["Test", "People", "Test ratings in a training sitting", "Popular films", "Merged candidates",
+                  "Difference (95% interval)", "p"], rows)
 
 
 def controls_table() -> str:

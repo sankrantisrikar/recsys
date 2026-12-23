@@ -71,3 +71,26 @@ films in a history are ignored. New films enter the catalogue at the next quarte
 ml-latest-small may be redistributed under its own terms, without commercial use, so the two needed files are in the
 repository and the demo works offline. ml-1m and ml-25m forbid redistribution and are not used. GroupLens calls this a
 development dataset, not one for shared research results: the numbers here compare stages, they are not a benchmark claim.
+
+---
+
+# Changes made after scoring started
+
+| Change | Why | Effect on models |
+|---|---|---|
+| The planted leak now counts the same five years as the baseline, shifted to include the test quarter | The first version counted all ratings ever made. That is a different baseline, and it scored lower than the honest one | None |
+| Shuffled people are also judged on Recall@200 | The personal models had no NDCG advantage to lose, so NDCG alone checked nothing | None |
+| The usual split is also reported for three groups of people | It tests 592 people and the main test 82, so the headline difference mixed two effects. The breakdown showed the gain is absent for the 82, which corrected our first reading that the split itself inflates every score | None |
+| The merge was kept, although factorization alone had better Recall@200 on the test | Changing it now would be choosing on the test set | None |
+
+The first full test run and the later ones gave identical scores for every stage.
+
+## Smaller choices
+
+- **Settings are chosen by NDCG@10, even for retrieval.** Each search is also reported as a recommender of its own, and one
+  rule is easier to trust than two. Recall@200 might have picked other settings.
+- **The demo ships saved ranker weights.** Learning them means walking through every earlier quarter. A test relearns the
+  first set from ratings before 2010 only and compares.
+- **The demo's default person** is the middle one by number of films liked next, in the last complete quarter, so it is not
+  a chosen success. The person whose list gets worse is chosen on purpose, and the demo says why.
+- **Dependencies:** NumPy and SciPy to run; scikit-learn only for the boosted-tree comparison.
