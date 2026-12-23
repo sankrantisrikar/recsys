@@ -26,7 +26,7 @@ who are not the ones coming back.
 **Is walking forward leakage-free if the same person appears many times?** Each quarter's models see only earlier ratings.
 Repeats make cases dependent, not leaky, so I average within a person and resample people.
 
-**Why might the ranker lose to popularity?** It learns from a few hundred lists. Popularity is a low-variance estimate and
+**Why might the ranker lose to popularity?** It learns from several hundred lists. Popularity is a low-variance estimate and
 liked films are mostly well-known ones. I can only say there is no clear difference, not that they are equal.
 
 **Why is the ranker linear?** Its score splits into exact reasons, and boosted trees did worse on validation.

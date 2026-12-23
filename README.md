@@ -47,6 +47,14 @@ flowchart LR
 82 returning people, 349 cases, 35 quarters from 2010 to September 2018, every known film ranked. Settings were chosen on 2005 to 2009.
 
 <!-- table:stages -->
+| Stage | NDCG@10 (95% interval) | Recall@10 | Variety | Different films shown |
+| --- | ---: | ---: | ---: | ---: |
+| Popular films | 0.081 (0.052 to 0.114) | 4.8% | 0.78 | 176 |
+| Item neighbours | 0.077 (0.047 to 0.112) | 4.2% | 0.79 | 135 |
+| Matrix factorization | 0.071 (0.044 to 0.104) | 4.7% | 0.78 | 464 |
+| Merged candidates (rank fusion) | 0.080 (0.050 to 0.114) | 4.5% | 0.79 | 193 |
+| Learned ranker | 0.074 (0.052 to 0.101) | 5.1% | 0.76 | 339 |
+| Ranker + diversity | 0.075 (0.053 to 0.101) | 5.2% | 0.81 | 335 |
 <!-- end -->
 
 - **No stage clearly beats the popular list.** Learned ranker against popular: −0.006 NDCG@10, 95% interval −0.033 to +0.017, p = 0.64. With 82 people, a modest gain or a larger loss is still possible.
@@ -56,11 +64,18 @@ flowchart LR
 The usual test would have told a different story:
 
 <!-- table:usual -->
+| Test | People | Test ratings in a training sitting | Popular films | Merged candidates | Difference (95% interval) | p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Split by date (this project)** | 82 | 0.0% | 0.081 | 0.080 | −0.001 (−0.022 to +0.017) | 0.935 |
+| Last 20% per person: everyone | 592 | 48.4% | 0.066 | 0.108 | +0.041 (+0.031 to +0.052) | <0.001 |
+| Last 20% per person: the people in the main test | 82 | 15.7% | 0.160 | 0.154 | −0.005 (−0.038 to +0.026) | 0.745 |
+| Last 20% per person: people with one sitting | 294 | 100.0% | 0.044 | 0.083 | +0.038 (+0.026 to +0.051) | <0.001 |
+| Last 20% per person: the rest | 216 | 50.2% | 0.061 | 0.124 | +0.063 (+0.046 to +0.081) | <0.001 |
 <!-- end -->
 
 It reports a clear win, but the whole gain comes from people outside the main test. For the 82 who came back in a later quarter it shows none.
 
-Methods, candidate recall, slices, controls and timing (median request 7 ms): [docs/benchmarks.md](docs/benchmarks.md).
+Methods, candidate recall, slices, controls and timing (median request about 6 ms): [docs/benchmarks.md](docs/benchmarks.md).
 
 ## What was tested
 
