@@ -1,16 +1,16 @@
 {
  "about": {
-  "date": "2026-12-23T20:14:12+00:00",
-  "commit": "562f5f2 plus uncommitted changes",
+  "date": "2026-12-23T20:24:27+00:00",
+  "commit": "6722343",
   "machine": "Apple M4, 10 cores, Darwin 27.0.0",
   "python": "3.13.5",
   "numpy": "2.5.5",
   "scipy": "1.18.1",
   "workers": 3,
-  "seconds": 397,
+  "seconds": 445,
   "load_average_before_and_after": [
-   4.2,
-   8.8
+   4.7,
+   11.2
   ]
  },
  "validation": {

@@ -1,4 +1,4 @@
-"""Time one request, stage by stage, on the largest snapshot. One thread of Python, everyone with a history once.
+"""Time one request, stage by stage, on the largest snapshot. Requests run one after another, one per person.
 
   python -m bench.latency      writes results/latency.json
 """

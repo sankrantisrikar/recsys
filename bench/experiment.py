@@ -24,7 +24,7 @@ from bench.common import (
     save,
     snapshot,
 )
-from recsys.data import LIKED, Ratings, Snapshot, load_films, load_ratings, sitting_ids
+from recsys.data import LIKED, YEAR_SECONDS, Ratings, Snapshot, load_films, load_ratings, sitting_ids
 from recsys.metrics import auc, interval, ndcg, per_person, recall, sign_flip_p, variety
 from recsys.pipeline import CANDIDATES, WEIGHTS_FILE, Pipeline, Settings
 from recsys.rank import FEATURES, TrainingList, fit_weights
@@ -75,9 +75,11 @@ def score_case(pipeline: Pipeline, case: Case, leaky: np.ndarray, shuffled: dict
                            for label, (low, high) in FILM_SLICES.items()
                            for keep in [(count[case.liked] >= low) & (count[case.liked] < high)]},
         "unknown": case.total - len(case.liked),
-        "controls": {"future_popular": ndcg(best_first(leaky, history.item), case.liked, case.total),
-                     **{name: ndcg(best_first(model.scores(history), history.item), case.liked, case.total)
-                        for name, model in shuffled.items()}},
+        "controls": {name: {"ndcg": ndcg(order, case.liked, case.total),
+                            "recall200": recall(order, case.liked, case.total, CANDIDATES)}
+                     for name, scores in {"future_popular": leaky, **{name: model.scores(history)
+                                                                      for name, model in shuffled.items()}}.items()
+                     for order in [best_first(scores, history.item)]},
     }
     if len(inside):  # ranking quality given the candidates: only films the ranker could have moved
         row["inside"] = {name: ndcg(order, inside, len(inside))
@@ -93,15 +95,17 @@ def test_quarter(period: int, weights: np.ndarray) -> dict:
     pipeline = Pipeline(snapshot(ratings, films, period), settings, weights)
     snap = pipeline.snap
 
-    everything = np.bincount(np.searchsorted(snap.catalogue, ratings.film[np.isin(ratings.film, snap.catalogue)]),
-                             minlength=snap.size)
+    # A planted leak: the same five-year count as the baseline, but the window ends after the test quarter.
+    peek = ratings.film[(ratings.time < end) & (ratings.time >= end - settings.popular["years"] * YEAR_SECONDS)
+                        & np.isin(ratings.film, snap.catalogue)]
+    leaky = np.bincount(np.searchsorted(snap.catalogue, peek), minlength=snap.size).astype(float)
     past = snap.ratings
     mixed = Ratings(np.random.default_rng(period).permutation(past.user), past.film, past.stars, past.time)
     mixed_snap = Snapshot(mixed, films, start)
     shuffled = {"neighbours_shuffled_people": ItemNeighbours(mixed_snap, **settings.neighbours),
                 "factors_shuffled_people": Factorization(mixed_snap, **settings.factors)}
 
-    rows = [score_case(pipeline, case, everything.astype(float), shuffled) for case in cases_in(ratings, snap, end)]
+    rows = [score_case(pipeline, case, leaky, shuffled) for case in cases_in(ratings, snap, end)]
     new_people = []
     for case in cases_in(ratings, snap, end, smallest=0):
         if case.history_size < MIN_HISTORY:
@@ -142,8 +146,12 @@ def usual_split(ratings: Ratings) -> tuple[np.ndarray, np.ndarray]:
     return train, ~train
 
 
-def usual_split_scores() -> dict:
-    """What the common evaluation would have reported for the same models and settings."""
+def usual_split_scores(test_people: set[int]) -> dict:
+    """What the common evaluation would have reported for the same models and settings.
+
+    `test_people` are the returning people of the main test. The common split tests almost everyone, so its result is
+    also given for just those people.
+    """
     ratings, films = load_ratings(), load_films()
     train, test = usual_split(ratings)
     settings = Settings.chosen()
@@ -158,9 +166,15 @@ def usual_split_scores() -> dict:
         users.append(user)
         for name in SOURCES:
             scores[name].append(ndcg(orders[name], liked, len(films_liked)))
-    return {"people": len(users), "ndcg": {name: interval(np.array(v)) for name, v in scores.items()},
-            "over_popular": {name: compare(np.array(users), np.array(scores[name]), np.array(scores["popular"]))
-                             for name in SOURCES[1:]}}
+    users, table = np.array(users), {name: np.array(v) for name, v in scores.items()}
+
+    def report(keep: np.ndarray) -> dict:
+        return {"people": int(keep.sum()), "ndcg": {name: interval(v[keep]) for name, v in table.items()},
+                "over_popular": {name: compare(users[keep], table[name][keep], table["popular"][keep])
+                                 for name in SOURCES[1:]}}
+
+    return {**report(np.ones(len(users), dtype=bool)), "same_people_as_main_test": report(
+        np.isin(users, list(test_people)))}
 
 
 def compare(users: np.ndarray, first: np.ndarray, second: np.ndarray) -> dict:
@@ -244,7 +258,8 @@ def summarise(quarters_: list[dict]) -> dict:
                        "recall10": interval(per_person(new_users, np.array([row["recall10"] for row in new])))},
         "liked_films_reaching_candidates_by_earlier_ratings": {
             "0 (unknown film)": [0, int(sum(row["unknown"] for row in rows))], **films},
-        "controls": {name: person_interval(column("controls", name)) for name in rows[0]["controls"]},
+        "controls": {name: {metric: person_interval([row["controls"][name][metric] for row in rows])
+                            for metric in ("ndcg", "recall200")} for name in rows[0]["controls"]},
     }
 
 
@@ -256,7 +271,9 @@ def main() -> None:
     weights = {period: fit_weights([one for p in every if p < period for _, one in lists[p]], settings.penalty)
                for period in between(TEST)}
     quarters_ = run_all(test_quarter, [(period, weights[period]) for period in between(TEST)])
-    summary = {**summarise(quarters_), "usual_split": usual_split_scores(), "sittings": sitting_overlap(load_ratings()),
+    people = {row["user"] for quarter in quarters_ for row in quarter["rows"]}
+    summary = {**summarise(quarters_), "usual_split": usual_split_scores(people),
+               "sittings": sitting_overlap(load_ratings()),
                "shuffled_labels": shuffled_labels(lists)}
     save(RESULTS / "experiment.json", {"about": about(started, load), **summary})
     save(WEIGHTS_FILE, {"meaning": "ranker weights for each test quarter, learned only from earlier quarters",
