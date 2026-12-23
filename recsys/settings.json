@@ -1,0 +1,21 @@
+{
+ "chosen_on": "validation quarters 2005 Q1 to 2009 Q4, by bench/tune.py",
+ "settings": {
+  "popular": {
+   "years": 5
+  },
+  "neighbours": {
+   "signal": "liked",
+   "k": 100000,
+   "shrink": 50
+  },
+  "factors": {
+   "signal": "liked",
+   "factors": 32,
+   "alpha": 10,
+   "reg": 50
+  },
+  "penalty": 0.001,
+  "strength": 0.3
+ }
+}
