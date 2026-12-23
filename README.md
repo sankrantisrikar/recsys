@@ -79,7 +79,7 @@ Methods, candidate recall, slices, controls and timing (median request about 6 m
 
 ## What was tested
 
-76 automated tests, including these attempts to break it:
+75 automated tests, including these attempts to break it:
 
 | Attempt | Result |
 |---|---|
