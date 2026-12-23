@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-mode" content="replay">
+<title>Recsys: one list, stage by stage</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="loading">
+<div class="replay-notice" id="replay-notice">Recorded replay: saved results.</div>
+<header>
+  <div>
+    <h1>Recsys</h1>
+    <p>Follow one person's film list through a recommender, and see which stages earn their place.</p>
+  </div>
+  <button id="guide-start" class="primary" type="button">Guided demo</button>
+</header>
+
+<main>
+  <form id="controls" aria-label="Whose list to show">
+    <label>Recommend on the first day of <select id="quarter"></select></label>
+    <label>To <select id="person"></select></label>
+  </form>
+  <p id="problem" role="alert" hidden></p>
+
+  <div id="content">
+    <section id="known" aria-live="polite">
+      <p id="history"></p>
+      <p id="answer"></p>
+    </section>
+
+    <section id="journey" aria-label="The list at each stage">
+      <div id="tabs" role="group" aria-label="Stage to show"></div>
+      <div id="stages">
+        <svg id="threads" aria-hidden="true"></svg>
+        <div id="columns"></div>
+      </div>
+      <p class="note" id="key"><b class="star">★ liked next</b> marks a film this person went on to rate 4 or more in the following three months. No stage can see that. Choose any film to follow it across the stages and see why it moved.</p>
+    </section>
+
+    <section id="film" class="panel" aria-live="polite">
+      <h2 id="film-title"></h2>
+      <p id="film-path"></p>
+      <div id="film-why"></div>
+    </section>
+  </div>
+
+  <section id="results" class="panel">
+    <h2 id="results-title"></h2>
+    <p id="results-text"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results for each stage"><table id="scores"></table></div>
+    <p class="note swipe">Swipe the table sideways for more columns.</p>
+    <p class="note" id="results-note"></p>
+    <h3>Finding films is not the same as ordering them</h3>
+    <p id="recall-text"></p>
+    <div id="recall"></div>
+    <h3>What the usual test would have said</h3>
+    <p id="usual-text"></p>
+  </section>
+</main>
+
+<aside id="guide" aria-label="Guided demo" hidden>
+  <p id="guide-count"></p>
+  <h2 id="guide-title" tabindex="-1"></h2>
+  <p id="guide-text"></p>
+  <div class="buttons">
+    <button id="guide-next" class="primary" type="button"></button>
+    <button id="guide-close" type="button">Close</button>
+  </div>
+</aside>
+<footer>
+  <p>Data: MovieLens ml-latest-small, GroupLens, University of Minnesota (Harper and Konstan, 2015), shared under its own non-commercial terms. GroupLens does not endorse this project. People are numbers only; the data has no names.</p>
+  <p>These are offline tests on old ratings. They do not show what people would do with a live recommender.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -151,7 +151,7 @@ This breakdown was added after the first test run. It changes no model or settin
 
 ## Request time
 
-597 people, one request after another, on the 2018 Q3 snapshot (9,573 films). Fitting that snapshot takes about 1.5 s.
+597 people, one request after another, on the 2018 Q3 snapshot (9,573 films). Fitting that snapshot takes a little over a second.
 
 <!-- table:latency -->
 | Step | p50 (ms) | p95 (ms) | Slowest (ms) |
