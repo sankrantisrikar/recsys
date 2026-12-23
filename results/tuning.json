@@ -1,0 +1,618 @@
+{
+ "about": {
+  "date": "2026-12-23T20:14:12+00:00",
+  "commit": "562f5f2 plus uncommitted changes",
+  "machine": "Apple M4, 10 cores, Darwin 27.0.0",
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "workers": 3,
+  "seconds": 397,
+  "load_average_before_and_after": [
+   4.2,
+   8.8
+  ]
+ },
+ "validation": {
+  "cases": 279,
+  "people": 52,
+  "quarters": 20
+ },
+ "chosen": {
+  "popular": {
+   "years": 5
+  },
+  "neighbours": {
+   "signal": "liked",
+   "k": 100000,
+   "shrink": 50
+  },
+  "factors": {
+   "signal": "liked",
+   "factors": 32,
+   "alpha": 10,
+   "reg": 50
+  },
+  "penalty": 0.001,
+  "strength": 0.3
+ },
+ "popular": [
+  {
+   "years": 5,
+   "ndcg": 0.07017594164660236
+  },
+  {
+   "years": 2,
+   "ndcg": 0.061929694596274336
+  },
+  {
+   "years": 1,
+   "ndcg": 0.05438287536670351
+  },
+  {
+   "years": 0.5,
+   "ndcg": 0.05208853763096561
+  },
+  {
+   "years": null,
+   "ndcg": 0.05062912875612699
+  }
+ ],
+ "neighbours": [
+  {
+   "signal": "liked",
+   "k": 100000,
+   "shrink": 50,
+   "ndcg": 0.08501212590359779
+  },
+  {
+   "signal": "liked",
+   "k": 50,
+   "shrink": 50,
+   "ndcg": 0.08201846159701588
+  },
+  {
+   "signal": "liked",
+   "k": 10,
+   "shrink": 10,
+   "ndcg": 0.07997525931845156
+  },
+  {
+   "signal": "liked",
+   "k": 10,
+   "shrink": 50,
+   "ndcg": 0.07854622491941539
+  },
+  {
+   "signal": "liked",
+   "k": 100000,
+   "shrink": 10,
+   "ndcg": 0.07554150461854424
+  },
+  {
+   "signal": "liked",
+   "k": 50,
+   "shrink": 10,
+   "ndcg": 0.07293998866127728
+  },
+  {
+   "signal": "liked",
+   "k": 100000,
+   "shrink": 0,
+   "ndcg": 0.06737485127093355
+  },
+  {
+   "signal": "liked",
+   "k": 50,
+   "shrink": 0,
+   "ndcg": 0.06167627691642219
+  },
+  {
+   "signal": "all",
+   "k": 100000,
+   "shrink": 50,
+   "ndcg": 0.054549058593048746
+  },
+  {
+   "signal": "all",
+   "k": 50,
+   "shrink": 50,
+   "ndcg": 0.051708328370343365
+  },
+  {
+   "signal": "all",
+   "k": 10,
+   "shrink": 50,
+   "ndcg": 0.051703047991030156
+  },
+  {
+   "signal": "all",
+   "k": 100000,
+   "shrink": 10,
+   "ndcg": 0.047365961825871127
+  },
+  {
+   "signal": "all",
+   "k": 50,
+   "shrink": 10,
+   "ndcg": 0.04383031117602013
+  },
+  {
+   "signal": "all",
+   "k": 10,
+   "shrink": 10,
+   "ndcg": 0.043310282593051315
+  },
+  {
+   "signal": "all",
+   "k": 100000,
+   "shrink": 0,
+   "ndcg": 0.04069732115323822
+  },
+  {
+   "signal": "all",
+   "k": 50,
+   "shrink": 0,
+   "ndcg": 0.03762703156378312
+  },
+  {
+   "signal": "liked",
+   "k": 10,
+   "shrink": 0,
+   "ndcg": 0.034044892546240366
+  },
+  {
+   "signal": "all",
+   "k": 10,
+   "shrink": 0,
+   "ndcg": 0.029432816608707505
+  }
+ ],
+ "factors": [
+  {
+   "signal": "liked",
+   "factors": 32,
+   "alpha": 10,
+   "reg": 50,
+   "ndcg": 0.08986123928584179
+  },
+  {
+   "signal": "liked",
+   "factors": 32,
+   "alpha": 2,
+   "reg": 10,
+   "ndcg": 0.08820199900246266
+  },
+  {
+   "signal": "liked",
+   "factors": 32,
+   "alpha": 2,
+   "reg": 1,
+   "ndcg": 0.08339549303658964
+  },
+  {
+   "signal": "liked",
+   "factors": 16,
+   "alpha": 2,
+   "reg": 10,
+   "ndcg": 0.07940159897898506
+  },
+  {
+   "signal": "liked",
+   "factors": 16,
+   "alpha": 10,
+   "reg": 50,
+   "ndcg": 0.07775567635817764
+  },
+  {
+   "signal": "liked",
+   "factors": 16,
+   "alpha": 2,
+   "reg": 1,
+   "ndcg": 0.07374244995922088
+  },
+  {
+   "signal": "liked",
+   "factors": 32,
+   "alpha": 2,
+   "reg": 50,
+   "ndcg": 0.07295303105567671
+  },
+  {
+   "signal": "liked",
+   "factors": 8,
+   "alpha": 10,
+   "reg": 50,
+   "ndcg": 0.07166247709309684
+  },
+  {
+   "signal": "liked",
+   "factors": 16,
+   "alpha": 2,
+   "reg": 50,
+   "ndcg": 0.07163247985111798
+  },
+  {
+   "signal": "liked",
+   "factors": 32,
+   "alpha": 10,
+   "reg": 10,
+   "ndcg": 0.0715294427556946
+  },
+  {
+   "signal": "liked",
+   "factors": 8,
+   "alpha": 2,
+   "reg": 10,
+   "ndcg": 0.06958622504704214
+  },
+  {
+   "signal": "liked",
+   "factors": 8,
+   "alpha": 2,
+   "reg": 50,
+   "ndcg": 0.06808429043740563
+  },
+  {
+   "signal": "liked",
+   "factors": 8,
+   "alpha": 2,
+   "reg": 1,
+   "ndcg": 0.0674327096028429
+  },
+  {
+   "signal": "all",
+   "factors": 32,
+   "alpha": 10,
+   "reg": 50,
+   "ndcg": 0.06556877320939822
+  },
+  {
+   "signal": "all",
+   "factors": 16,
+   "alpha": 2,
+   "reg": 1,
+   "ndcg": 0.06505501760632901
+  },
+  {
+   "signal": "liked",
+   "factors": 32,
+   "alpha": 40,
+   "reg": 50,
+   "ndcg": 0.06383791962909928
+  },
+  {
+   "signal": "liked",
+   "factors": 16,
+   "alpha": 10,
+   "reg": 10,
+   "ndcg": 0.06349208700138628
+  },
+  {
+   "signal": "liked",
+   "factors": 8,
+   "alpha": 10,
+   "reg": 10,
+   "ndcg": 0.06337566218763786
+  },
+  {
+   "signal": "all",
+   "factors": 32,
+   "alpha": 2,
+   "reg": 10,
+   "ndcg": 0.06330551695065025
+  },
+  {
+   "signal": "all",
+   "factors": 32,
+   "alpha": 2,
+   "reg": 1,
+   "ndcg": 0.06222760922275551
+  },
+  {
+   "signal": "all",
+   "factors": 16,
+   "alpha": 2,
+   "reg": 10,
+   "ndcg": 0.06196726977056054
+  },
+  {
+   "signal": "liked",
+   "factors": 16,
+   "alpha": 10,
+   "reg": 1,
+   "ndcg": 0.058881456760970834
+  },
+  {
+   "signal": "liked",
+   "factors": 32,
+   "alpha": 10,
+   "reg": 1,
+   "ndcg": 0.058442093934949625
+  },
+  {
+   "signal": "all",
+   "factors": 16,
+   "alpha": 10,
+   "reg": 50,
+   "ndcg": 0.055691150702192146
+  },
+  {
+   "signal": "all",
+   "factors": 32,
+   "alpha": 2,
+   "reg": 50,
+   "ndcg": 0.05466765541966556
+  },
+  {
+   "signal": "all",
+   "factors": 16,
+   "alpha": 2,
+   "reg": 50,
+   "ndcg": 0.0545810607875726
+  },
+  {
+   "signal": "liked",
+   "factors": 8,
+   "alpha": 10,
+   "reg": 1,
+   "ndcg": 0.054103033668908375
+  },
+  {
+   "signal": "liked",
+   "factors": 16,
+   "alpha": 40,
+   "reg": 50,
+   "ndcg": 0.05328930425256524
+  },
+  {
+   "signal": "liked",
+   "factors": 32,
+   "alpha": 40,
+   "reg": 10,
+   "ndcg": 0.053045795166698564
+  },
+  {
+   "signal": "all",
+   "factors": 8,
+   "alpha": 2,
+   "reg": 50,
+   "ndcg": 0.05259456218671415
+  },
+  {
+   "signal": "liked",
+   "factors": 32,
+   "alpha": 40,
+   "reg": 1,
+   "ndcg": 0.05178695829600484
+  },
+  {
+   "signal": "all",
+   "factors": 8,
+   "alpha": 2,
+   "reg": 10,
+   "ndcg": 0.05090274581076858
+  },
+  {
+   "signal": "all",
+   "factors": 32,
+   "alpha": 10,
+   "reg": 1,
+   "ndcg": 0.048418992929022846
+  },
+  {
+   "signal": "all",
+   "factors": 32,
+   "alpha": 10,
+   "reg": 10,
+   "ndcg": 0.04692787838662505
+  },
+  {
+   "signal": "all",
+   "factors": 8,
+   "alpha": 2,
+   "reg": 1,
+   "ndcg": 0.04624910171756485
+  },
+  {
+   "signal": "all",
+   "factors": 8,
+   "alpha": 10,
+   "reg": 50,
+   "ndcg": 0.04440139400660569
+  },
+  {
+   "signal": "all",
+   "factors": 16,
+   "alpha": 10,
+   "reg": 10,
+   "ndcg": 0.04428889440633376
+  },
+  {
+   "signal": "all",
+   "factors": 8,
+   "alpha": 10,
+   "reg": 1,
+   "ndcg": 0.04412867611937404
+  },
+  {
+   "signal": "all",
+   "factors": 16,
+   "alpha": 10,
+   "reg": 1,
+   "ndcg": 0.043953496435003826
+  },
+  {
+   "signal": "liked",
+   "factors": 8,
+   "alpha": 40,
+   "reg": 50,
+   "ndcg": 0.042631134506546
+  },
+  {
+   "signal": "all",
+   "factors": 16,
+   "alpha": 40,
+   "reg": 50,
+   "ndcg": 0.04010613665284317
+  },
+  {
+   "signal": "all",
+   "factors": 8,
+   "alpha": 10,
+   "reg": 10,
+   "ndcg": 0.04000696023097959
+  },
+  {
+   "signal": "all",
+   "factors": 32,
+   "alpha": 40,
+   "reg": 50,
+   "ndcg": 0.03993319711997353
+  },
+  {
+   "signal": "all",
+   "factors": 32,
+   "alpha": 40,
+   "reg": 10,
+   "ndcg": 0.036865147605565314
+  },
+  {
+   "signal": "all",
+   "factors": 32,
+   "alpha": 40,
+   "reg": 1,
+   "ndcg": 0.0359379980486122
+  },
+  {
+   "signal": "liked",
+   "factors": 8,
+   "alpha": 40,
+   "reg": 10,
+   "ndcg": 0.031089195254485672
+  },
+  {
+   "signal": "liked",
+   "factors": 16,
+   "alpha": 40,
+   "reg": 10,
+   "ndcg": 0.03093234047400913
+  },
+  {
+   "signal": "liked",
+   "factors": 16,
+   "alpha": 40,
+   "reg": 1,
+   "ndcg": 0.0308119657898982
+  },
+  {
+   "signal": "all",
+   "factors": 16,
+   "alpha": 40,
+   "reg": 10,
+   "ndcg": 0.030464272443846786
+  },
+  {
+   "signal": "all",
+   "factors": 16,
+   "alpha": 40,
+   "reg": 1,
+   "ndcg": 0.029137515119827942
+  },
+  {
+   "signal": "liked",
+   "factors": 8,
+   "alpha": 40,
+   "reg": 1,
+   "ndcg": 0.026559007046318358
+  },
+  {
+   "signal": "all",
+   "factors": 8,
+   "alpha": 40,
+   "reg": 50,
+   "ndcg": 0.023982763839891286
+  },
+  {
+   "signal": "all",
+   "factors": 8,
+   "alpha": 40,
+   "reg": 10,
+   "ndcg": 0.021169264952037893
+  },
+  {
+   "signal": "all",
+   "factors": 8,
+   "alpha": 40,
+   "reg": 1,
+   "ndcg": 0.017861719511641456
+  }
+ ],
+ "ranker": [
+  {
+   "ranker": "linear",
+   "penalty": 0.0001,
+   "ndcg": 0.09135273186322602
+  },
+  {
+   "ranker": "linear",
+   "penalty": 0.001,
+   "ndcg": 0.09135585259882789
+  },
+  {
+   "ranker": "linear",
+   "penalty": 0.01,
+   "ndcg": 0.0904487947388634
+  },
+  {
+   "ranker": "linear",
+   "penalty": 0.1,
+   "ndcg": 0.09006165368667
+  },
+  {
+   "ranker": "boosted trees",
+   "ndcg": 0.08449764673635214
+  },
+  {
+   "ranker": "none (merged order)",
+   "ndcg": 0.092998395353979
+  }
+ ],
+ "diversity": [
+  {
+   "strength": 0.0,
+   "ndcg": 0.09135585259882789,
+   "variety": 0.786587934209314
+  },
+  {
+   "strength": 0.05,
+   "ndcg": 0.09006519432000186,
+   "variety": 0.7929963514978463
+  },
+  {
+   "strength": 0.1,
+   "ndcg": 0.08851391909478755,
+   "variety": 0.8001872534884136
+  },
+  {
+   "strength": 0.2,
+   "ndcg": 0.08779117941812595,
+   "variety": 0.8132628429224231
+  },
+  {
+   "strength": 0.3,
+   "ndcg": 0.08826798641548583,
+   "variety": 0.8292213407320759
+  },
+  {
+   "strength": 0.4,
+   "ndcg": 0.08373351242155518,
+   "variety": 0.8442950130573479
+  },
+  {
+   "strength": 0.5,
+   "ndcg": 0.08257752525201378,
+   "variety": 0.8639616288208987
+  }
+ ]
+}
